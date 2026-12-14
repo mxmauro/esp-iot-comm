@@ -423,7 +423,7 @@ esp_err_t wifiMgrStoreSTA(const char* ssid, const char* password)
     if (password && password[0] != 0)
     {
         strlcpy(reinterpret_cast<char*>(staConfig.sta.password), password, sizeof(staConfig.sta.password));
-        staConfig.sta.threshold.authmode = WIFI_AUTH_WPA2_WPA3_PSK;
+        staConfig.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK; // In STA is the weakest auth mode accepted
     }
     else
     {
